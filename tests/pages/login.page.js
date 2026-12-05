@@ -3,6 +3,8 @@ export const USERNAME = 'standard_user';
 export const PASSWORD = 'secret_sauce';
 export const INVALID_USERNAME = 'invalid_user';
 export const INVALID_PASSWORD = 'invalid_password';
+export const EMPTY_USERNAME = '';
+export const EMPTY_PASSWORD = '';
 
 export class LoginPage {
   constructor(page) {
@@ -34,6 +36,12 @@ export class LoginPage {
   ]);
 }
   async loginInvalid(user, pass) {
+  await this.username.fill(user);
+  await this.password.fill(pass);
+  await this.loginButton.click();
+}
+
+async loginInvalidEmpty(user, pass) {
   await this.username.fill(user);
   await this.password.fill(pass);
   await this.loginButton.click();
