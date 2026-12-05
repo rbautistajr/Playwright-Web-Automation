@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "playwright": "^1.65.2",
+    "type": "module"
+  },
+  
+  "scripts": {}
+  
+}
