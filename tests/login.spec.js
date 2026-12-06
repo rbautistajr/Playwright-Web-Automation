@@ -25,6 +25,7 @@ test('Successful Login', async ({ page }, testInfo) => {
 
   await test.step('Verify login success', async () => {
     await loginPage.loginValid(USERNAME, PASSWORD);
+    await page.waitForURL(loginPage.inventoryURL); 
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
@@ -157,7 +158,7 @@ test('Unsuccessful Login, Empty Username and Empty Password', async ({ page }, t
   });
 
   await test.step('Verify login unsuccessful', async () => {
-    await loginPage.loginInvalidEmpty(EMPTY_USERNAME, EMPTY_PASSWORD);
+    await loginPage.loginEmptyCredentials(EMPTY_USERNAME, EMPTY_PASSWORD);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
