@@ -58,14 +58,6 @@ export class LoginPage {
     await this.loginButton.click();
   }
 
-<<<<<<< Updated upstream
-async loginInvalidEmpty(user, pass) {
-  await this.username.fill(user);
-  await this.password.fill(pass);
-  await this.loginButton.click();
-}
-}
-=======
   async loginInvalidUser(user, pass) {
     await this.username.fill(user);
     await this.password.fill(pass);
@@ -77,7 +69,6 @@ async loginInvalidEmpty(user, pass) {
     await this.password.fill(pass);
     await this.loginButton.click();
   }
->>>>>>> Stashed changes
 
   async loginEmptyCredentials(user, pass) {
     await this.username.fill(user);
