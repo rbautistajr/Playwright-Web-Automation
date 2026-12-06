@@ -157,7 +157,7 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
   });
 
   await test.step('Verify login unsuccessful', async () => {
-    await loginPage.loginEmptyCRedentials(EMPTY_USERNAME, EMPTY_PASSWORD);
+    await loginPage.loginEmptyCredentials(EMPTY_USERNAME, EMPTY_PASSWORD);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
