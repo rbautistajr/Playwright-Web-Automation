@@ -27,10 +27,7 @@ test('Successful Logout', async ({ page }, testInfo) => {
 
   await test.step('Verify login success', async () => {
     await loginPage.loginValid(USERNAME, PASSWORD);
-
-    // ❗ FIXED — remove "this.page" and "this.inventoryURL"
     await page.waitForURL(loginPage.inventoryURL);
-
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
