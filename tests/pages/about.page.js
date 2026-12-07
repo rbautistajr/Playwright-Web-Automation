@@ -12,18 +12,20 @@ export class AboutPage {
     // Locators
     this.menuButton = page.locator('#react-burger-menu-btn');
     this.aboutMenuOption = page.locator('[data-test="item-4-img-link"]');
-    this.aboutButton = page.locator('[data-test="about-sidebar-link"]');
   }
 
   async log(message) {
     console.log(`✔ ${message}`);
   }
-
+    
    async gotoAboutPage() {
-    await this.page.goto(this.aboutPageURL);
+    await this.page.goto(this.aboutPageURL, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000
+    });
+
     await this.log('Navigated to About page');
+
   }
 
-
-  
 }

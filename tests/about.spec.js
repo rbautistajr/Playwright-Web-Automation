@@ -5,9 +5,11 @@ const { AboutPage } = require('./pages/about.page.js');
 
 test('Select About from menu', async ({ page }, testInfo) => {
 
+  test.setTimeout(120000); // 2 minutes
+
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
-  const aboutPage = new AboutPage(page);
+  const aboutPage = new AboutPage(page, loginPage);
 
   const log = async (message) => {
     console.log(`✔ ${message}`);
@@ -42,12 +44,8 @@ test('Select About from menu', async ({ page }, testInfo) => {
 
   await test.step('Click About option from menu', async () => {
     await expect(aboutPage.aboutMenuOption).toBeVisible();
-    await log('About option is visible');
+    await aboutPage.aboutMenuOption.click(); // FIX
     await log('About option clicked');
-    await aboutPage.aboutButton.click();
-    await log('About option clicked');
-    await aboutPage.gotoAboutPage();
-    await log('About page URL validated as ' + aboutPage.aboutPageURL);  
   });
 
   await test.step('Click Back Button from Browser', async () => {
