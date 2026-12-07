@@ -8,10 +8,9 @@ export class AboutPage {
 
     //URLs
     this.aboutPageURL = 'https://saucelabs.com/';
-
     // Locators
     this.menuButton = page.locator('#react-burger-menu-btn');
-    this.aboutMenuOption = page.locator('[data-test="item-4-img-link"]');
+    this.aboutMenuOption = page.locator('[data-test="about-sidebar-link"]');
   }
 
   async log(message) {
