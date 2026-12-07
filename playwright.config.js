@@ -41,7 +41,7 @@ export default defineConfig({
     {
       name: 'chrome',
       use: { ...devices['Desktop Chrome'],
-         channel: 'chrome',
+         channel: 'chrome'
       },
     },
 
@@ -53,6 +53,7 @@ export default defineConfig({
           firefoxUserPrefs: {
             'network.http.http3.enable': false,
             'network.dns.disableIPv6': true,
+            'worker': 1,
           },
         },
       },      
@@ -61,7 +62,7 @@ export default defineConfig({
     {
       name: 'edge',
       use: { ...devices['Desktop Edge'],
-           channel: 'msedge',
+           channel: 'msedge'
       },
     },
     /*
