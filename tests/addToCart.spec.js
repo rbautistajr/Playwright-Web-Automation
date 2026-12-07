@@ -8,7 +8,7 @@ test('Select About from menu', async ({ page }, testInfo) => {
 
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
-  const aboutPage = new AboutPage(page);
+  const aboutPage = new AboutPage(page, loginPage);
   const addToCartPage = new AddToCartPage(page, loginPage);
 
   const log = async (message) => {
@@ -36,31 +36,23 @@ test('Select About from menu', async ({ page }, testInfo) => {
     await log('Title text validated as "Products"');
   });
 
-  await test.step('Click hamburger menu', async () => {
-  await expect(aboutPage.menuButton).toBeVisible();
-  await aboutPage.menuButton.click();
-  await log('Hamburger menu opened');
+await test.step('Click backpack item', async () => {
+    await expect(addToCartPage.itemBackPack).toBeVisible();
+    await addToCartPage.itemBackPack.click();
+    await log('Backpack item clicked');
 });
 
-  await test.step('Click About option from menu', async () => {
-    await expect(aboutPage.aboutMenuOption).toBeVisible();
-    await log('About option is visible');
-    await log('About option clicked');
-    await aboutPage.aboutButton.click();
-    await log('About option clicked');
-    await aboutPage.gotoAboutPage();
-    await log('About page URL validated as ' + aboutPage.aboutPageURL);  
-  });
 
-  await test.step('Click Back Button from Browser', async () => {
-    await page.goBack();;
-    await expect(page).toHaveURL(loginPage.inventoryURL);
-    await log('Back button on Browser clicked and navigated back to Inventory page');
-    });
+await test.step('Click Shopping Cart', async () => {
+    await expect(addToCartPage.shoppingCartLink).toBeVisible()
+    await addToCartPage.shoppingCartLink.click();
+    await log('Shopping cart link clicked');
+});
 
+
+  
 await test.step('Click logout from hamburger menu', async () => {
     await logoutPage.logout();
     await log('Logout executed');
   });
-
 });

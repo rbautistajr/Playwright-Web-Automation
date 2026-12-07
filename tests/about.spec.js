@@ -44,12 +44,13 @@ test('Select About from menu', async ({ page }, testInfo) => {
 
   await test.step('Click About option from menu', async () => {
     await expect(aboutPage.aboutMenuOption).toBeVisible();
-    await aboutPage.aboutMenuOption.click(); // FIX
+    await aboutPage.aboutMenuOption.click(); 
     await log('About option clicked');
+    await aboutPage.gotoAboutPage();
   });
 
   await test.step('Click Back Button from Browser', async () => {
-    await page.goBack();;
+    await page.goBack();
     await expect(page).toHaveURL(loginPage.inventoryURL);
     await log('Back button on Browser clicked and navigated back to Inventory page');
     });

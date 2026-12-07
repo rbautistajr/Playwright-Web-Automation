@@ -13,7 +13,7 @@ export class LoginPage {
 
     // URLs
     this.BASE_URL = 'https://www.saucedemo.com/';
-    this.inventoryURL = `${this.BASE_URL}inventory.html`;
+    this.inventoryURL = 'https://www.saucedemo.com/inventory.html';
 
     // State
     this.loggedInUser = null;
