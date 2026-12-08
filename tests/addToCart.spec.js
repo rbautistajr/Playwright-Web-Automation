@@ -5,9 +5,7 @@ const { AboutPage } = require('./pages/about.page.js');
 const { AddToCartPage } = require('./pages/addToCart.page.js');
 
 test('Add single item to cart', async ({ page }, testInfo) => {
-
   test.setTimeout(120000); // 2 minutes
-
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
   const aboutPage = new AboutPage(page, loginPage);
@@ -43,7 +41,6 @@ test('Add single item to cart', async ({ page }, testInfo) => {
     await addToCartPage.itemBackPack.click();
     await log('Backpack item clicked');
   });
-
 
   await test.step('Click Shopping Cart', async () => {
     await expect(addToCartPage.shoppingCartLink).toBeVisible()

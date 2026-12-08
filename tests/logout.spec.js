@@ -3,7 +3,6 @@ const { LoginPage, USERNAME, PASSWORD } = require('./pages/login.page.js');
 const { LogoutPage } = require('./pages/logout.page.js');
 
 test('Successful Logout', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
 
@@ -36,5 +35,4 @@ test('Successful Logout', async ({ page }, testInfo) => {
     await logoutPage.logout();
     await log('Logout executed');
   });
-
 });

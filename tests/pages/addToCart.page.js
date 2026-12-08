@@ -1,16 +1,12 @@
 import { expect } from '@playwright/test';
-
 export class AddToCartPage {
   constructor(page, loginPage) {
     this.page = page;
     this.loginPage = loginPage;
-
     // URL's
     this.addToCartPageURL = 'https://www.saucedemo.com/cart.html';
-
     // Reuse the inverntory URL from LoginPage
     this.inventoryURL = loginPage.inventoryURL;
-
     // Locators
     this.itemBackPack = page.locator('[data-test="item-4-title-link"]');
     this.shoppingCartLink = page.locator('[data-test="shopping-cart-link"]');
@@ -38,5 +34,4 @@ export class AddToCartPage {
     });
     await this.log('Navigated BACK to Inventory page');
   }
-
 }

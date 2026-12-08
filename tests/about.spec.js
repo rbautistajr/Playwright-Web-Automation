@@ -4,9 +4,7 @@ const { LogoutPage } = require('./pages/logout.page.js');
 const { AboutPage } = require('./pages/about.page.js');
 
 test('Select About from menu', async ({ page }, testInfo) => {
-
   test.setTimeout(120000); // 2 minutes
-
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
   const aboutPage = new AboutPage(page, loginPage);
@@ -59,5 +57,4 @@ test('Select About from menu', async ({ page }, testInfo) => {
     await logoutPage.logout();
     await log('Logout executed');
   });
-
 });

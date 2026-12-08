@@ -2,9 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { LoginPage, USERNAME, PASSWORD, INVALID_USERNAME, INVALID_PASSWORD, EMPTY_USERNAME, EMPTY_PASSWORD } = require('./pages/login.page.js');
 
 test('Successful Login', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
-
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
@@ -15,7 +13,6 @@ test('Successful Login', async ({ page }, testInfo) => {
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
-    await log('Navigated to login page');
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -28,14 +25,11 @@ test('Successful Login', async ({ page }, testInfo) => {
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
-
   return; // optional explicit end
 });
 
 test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
-
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
@@ -46,7 +40,6 @@ test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testI
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
-    await log('Navigated to login page');
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -62,14 +55,11 @@ test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testI
     await log('Title text is not "Products" after unsuccessful login attempt');
     await log('Error message is visible after unsuccessful login attempt');
   });
-
   return; // optional explicit end
 });
 
 test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
-
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
@@ -80,7 +70,6 @@ test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page },
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
-    await log('Navigated to login page');
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -96,14 +85,11 @@ test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page },
     await log('Title text is not "Products" after unsuccessful login attempt');
     await log('Error message is visible after unsuccessful login attempt');
   });
-
   return; // optional explicit end
 });
 
 test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
-
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
@@ -114,7 +100,6 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
-    await log('Navigated to login page');
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -130,14 +115,11 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
     await log('Title text is not "Products" after unsuccessful login attempt');
     await log('Error message is visible after unsuccessful login attempt');
   });
-
   return; // optional explicit end
 });
 
 test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testInfo) => {
-
   const loginPage = new LoginPage(page);
-
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
@@ -148,7 +130,6 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
-    await log('Navigated to login page');
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -164,6 +145,5 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
     await log('Title text is not "Products" after unsuccessful login attempt');
     await log('Error message is visible after unsuccessful login attempt');
   });
-
   return; // optional explicit end
 });

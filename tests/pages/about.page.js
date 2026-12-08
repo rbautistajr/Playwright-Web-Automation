@@ -1,11 +1,8 @@
 import { expect } from '@playwright/test';
-
 export class AboutPage {
   constructor(page, loginPage) {
     this.page = page;
     this.loginPage = loginPage;
-
-
     //URLs
     this.aboutPageURL = 'https://saucelabs.com/';
     // Locators
@@ -26,5 +23,4 @@ export class AboutPage {
     ]);
     await this.log('Navigated to About page');
   }
-
 }
