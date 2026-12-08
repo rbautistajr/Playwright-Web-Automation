@@ -16,15 +16,15 @@ export class AboutPage {
   async log(message) {
     console.log(`✔ ${message}`);
   }
-    
-   async gotoAboutPage() {
-    await this.page.goto(this.aboutPageURL, {
-      waitUntil: 'domcontentloaded',
-      timeout: 60000
-    });
 
+  async gotoAboutPage() {
+    await Promise.all([
+      await this.page.goto(this.aboutPageURL, {
+        waitUntil: 'domcontentloaded',
+        timeout: 60000
+      })
+    ]);
     await this.log('Navigated to About page');
-
   }
 
 }

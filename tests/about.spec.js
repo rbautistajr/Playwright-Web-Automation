@@ -37,14 +37,14 @@ test('Select About from menu', async ({ page }, testInfo) => {
   });
 
   await test.step('Click hamburger menu', async () => {
-  await expect(aboutPage.menuButton).toBeVisible();
-  await aboutPage.menuButton.click();
-  await log('Hamburger menu opened');
-});
+    await expect(aboutPage.menuButton).toBeVisible();
+    await aboutPage.menuButton.click();
+    await log('Hamburger menu opened');
+  });
 
   await test.step('Click About option from menu', async () => {
     await expect(aboutPage.aboutMenuOption).toBeVisible();
-    await aboutPage.aboutMenuOption.click(); 
+    await aboutPage.aboutMenuOption.click();
     await log('About option clicked');
     await aboutPage.gotoAboutPage();
   });
@@ -53,9 +53,9 @@ test('Select About from menu', async ({ page }, testInfo) => {
     await page.goBack();
     await expect(page).toHaveURL(loginPage.inventoryURL);
     await log('Back button on Browser clicked and navigated back to Inventory page');
-    });
+  });
 
-await test.step('Click logout from hamburger menu', async () => {
+  await test.step('Click logout from hamburger menu', async () => {
     await logoutPage.logout();
     await log('Logout executed');
   });

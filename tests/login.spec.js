@@ -60,7 +60,7 @@ test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testI
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
     await log('Title text is not "Products" after unsuccessful login attempt');
-     await log('Error message is visible after unsuccessful login attempt');
+    await log('Error message is visible after unsuccessful login attempt');
   });
 
   return; // optional explicit end
@@ -94,7 +94,7 @@ test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page },
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
     await log('Title text is not "Products" after unsuccessful login attempt');
-     await log('Error message is visible after unsuccessful login attempt');
+    await log('Error message is visible after unsuccessful login attempt');
   });
 
   return; // optional explicit end
@@ -128,7 +128,7 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
     await log('Title text is not "Products" after unsuccessful login attempt');
-     await log('Error message is visible after unsuccessful login attempt');
+    await log('Error message is visible after unsuccessful login attempt');
   });
 
   return; // optional explicit end
@@ -162,7 +162,7 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
     await log('Title text is not "Products" after unsuccessful login attempt');
-     await log('Error message is visible after unsuccessful login attempt');
+    await log('Error message is visible after unsuccessful login attempt');
   });
 
   return; // optional explicit end

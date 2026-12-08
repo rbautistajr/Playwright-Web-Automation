@@ -6,7 +6,7 @@ test('Successful Logout', async ({ page }, testInfo) => {
 
   const loginPage = new LoginPage(page);
   const logoutPage = new LogoutPage(page, loginPage);
-  
+
   const log = async (message) => {
     console.log(`✔ ${message}`);
     await testInfo.attach(`LOG: ${message}`, {
