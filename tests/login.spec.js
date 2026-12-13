@@ -13,6 +13,7 @@ test('Successful Login', async ({ page }, testInfo) => {
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -22,6 +23,7 @@ test('Successful Login', async ({ page }, testInfo) => {
 
   await test.step('Verify login success', async () => {
     await loginPage.loginValid(USERNAME, PASSWORD);
+    await expect(page).toHaveURL(loginPage.inventoryURL);
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
@@ -40,6 +42,7 @@ test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testI
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -49,6 +52,7 @@ test('Unsuccessful Login, Invalid Username and Password', async ({ page }, testI
 
   await test.step('Verify login unsuccessful', async () => {
     await loginPage.loginInvalid(INVALID_USERNAME, INVALID_PASSWORD);
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
@@ -70,6 +74,7 @@ test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page },
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -79,6 +84,7 @@ test('Unsuccessful Login, Invalid Username and Valid Password', async ({ page },
 
   await test.step('Verify login unsuccessful', async () => {
     await loginPage.loginInvalidUser(INVALID_USERNAME, PASSWORD);
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
@@ -100,6 +106,7 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -109,6 +116,7 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
 
   await test.step('Verify login unsuccessful', async () => {
     await loginPage.loginInvalidPassword(USERNAME, INVALID_PASSWORD);
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();
@@ -130,6 +138,7 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
   });
 
   await test.step('Verify login form is visible', async () => {
@@ -139,6 +148,7 @@ test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testIn
 
   await test.step('Verify login unsuccessful', async () => {
     await loginPage.loginEmptyCredentials(EMPTY_USERNAME, EMPTY_PASSWORD);
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await expect(loginPage.loginForm).toBeVisible();
     await log('Login form is visible after unsuccessful login attempt');
     await expect(loginPage.errorMessage).toBeVisible();

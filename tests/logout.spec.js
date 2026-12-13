@@ -16,6 +16,7 @@ test('Successful Logout', async ({ page }, testInfo) => {
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await log('Navigated to login page');
   });
 
@@ -26,7 +27,7 @@ test('Successful Logout', async ({ page }, testInfo) => {
 
   await test.step('Verify login success', async () => {
     await loginPage.loginValid(USERNAME, PASSWORD);
-    await page.waitForURL(loginPage.inventoryURL);
+    await expect(page).toHaveURL(loginPage.inventoryURL);
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
