@@ -10,26 +10,42 @@ test('Remove an item from the cart', async ({ page }) => {
   const logoutPage = new LogoutPage(page, loginPage);
   const removeToCartPage = new RemoveToCartPage(page);
 
-  await loginPage.goto();
-  await loginPage.loginValid(USERNAME, PASSWORD);
-  await expect(loginPage.title).toHaveText('Products');
+  await test.step('Navigate to login and verify login form', async () => {
+    await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
+    await expect(loginPage.loginForm).toBeVisible();
+  });
 
-  await removeToCartPage.addBackpackToCart();
-  await expect(removeToCartPage.cartBadge).toHaveText('1');
+  await test.step('Log in and verify Products page', async () => {
+    await loginPage.loginValid(USERNAME, PASSWORD);
+    await expect(page).toHaveURL(loginPage.inventoryURL);
+    await expect(loginPage.title).toHaveText('Products');
+  });
 
-  await addToCartPage.gotoaddToCartPage();
-  await expect(page).toHaveURL(/\/cart\.html$/);
-  await expect(removeToCartPage.backpackInCart).toBeVisible();
+  await test.step('Add backpack to cart', async () => {
+    await expect(addToCartPage.addBackpackButton).toBeVisible();
+    await addToCartPage.addBackpackToCart();
+    await expect(addToCartPage.cartBadge).toHaveText('1');
+  });
 
-  await removeToCartPage.removeBackpackFromCart();
+  await test.step('Open cart and verify item', async () => {
+    await addToCartPage.gotoaddToCartPage();
+    await expect(page).toHaveURL(addToCartPage.addToCartPageURL);
+    await expect(loginPage.title).toHaveText('Your Cart');
+    await expect(removeToCartPage.backpackInCart).toBeVisible();
+  });
 
-  await expect(removeToCartPage.backpackInCart).toHaveCount(0);
-  await expect(removeToCartPage.cartBadge).toBeHidden();
+  await test.step('Remove backpack from cart', async () => {
+    await removeToCartPage.removeBackpackFromCart();
+    await expect(removeToCartPage.backpackInCart).toHaveCount(0);
+    await expect(addToCartPage.cartBadge).toBeHidden();
+  });
 
   await test.step('Click Continue Shopping', async () => {
     await expect(addToCartPage.continueShopping).toBeVisible();
     await addToCartPage.continueShopping.click();
-    await addToCartPage.goBackToInventoryFromAddToCartPage();
+    await expect(page).toHaveURL(loginPage.inventoryURL);
+    await expect(loginPage.title).toHaveText('Products');
   });
 
   await test.step('Click logout from hamburger menu', async () => {

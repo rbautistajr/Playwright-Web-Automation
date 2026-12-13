@@ -19,6 +19,7 @@ test('Select About from menu', async ({ page }, testInfo) => {
 
   await test.step('Navigate to login page', async () => {
     await loginPage.goto();
+    await expect(page).toHaveURL(loginPage.BASE_URL);
     await log('Navigated to login page');
   });
 
@@ -29,7 +30,7 @@ test('Select About from menu', async ({ page }, testInfo) => {
 
   await test.step('Verify login success', async () => {
     await loginPage.loginValid(USERNAME, PASSWORD);
-    await page.waitForURL(loginPage.inventoryURL);
+    await expect(page).toHaveURL(loginPage.inventoryURL);
     await expect(loginPage.title).toHaveText('Products');
     await log('Title text validated as "Products"');
   });
@@ -45,11 +46,13 @@ test('Select About from menu', async ({ page }, testInfo) => {
     await aboutPage.aboutMenuOption.click();
     await log('About option clicked');
     await aboutPage.gotoAboutPage();
+    await expect(page).toHaveURL(aboutPage.aboutPageURL);
   });
 
   await test.step('Click Back Button from Browser', async () => {
     await page.goBack();
     await expect(page).toHaveURL(loginPage.inventoryURL);
+    await expect(loginPage.title).toHaveText('Products');
     await log('Back button on Browser clicked and navigated back to Inventory page');
   });
 
