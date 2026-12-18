@@ -32,7 +32,7 @@ test('Successful Logout', async ({ page }, testInfo) => {
     await log('Title text validated as "Products"');
   });
 
-  await test.step('Click logout from hamburger menu', async () => {
+  await test.step('Click hamburger menu and log out', async () => {
     await logoutPage.logout();
     await log('Logout executed');
   });
