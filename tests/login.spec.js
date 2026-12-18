@@ -1,5 +1,13 @@
 const { test, expect } = require('@playwright/test');
-const { LoginPage, USERNAME, PASSWORD, INVALID_USERNAME, INVALID_PASSWORD, EMPTY_USERNAME, EMPTY_PASSWORD } = require('./pages/login.page.js');
+const {
+  LoginPage,
+  USERNAME,
+  PASSWORD,
+  INVALID_USERNAME,
+  INVALID_PASSWORD,
+  EMPTY_USERNAME,
+  EMPTY_PASSWORD
+} = require('./pages/login.page.js');
 
 test('Successful Login', async ({ page }, testInfo) => {
   const loginPage = new LoginPage(page);
@@ -126,7 +134,7 @@ test('Unsuccessful Login, Valid Username and Invalid Password', async ({ page },
   return; // optional explicit end
 });
 
-test('Unsuccessful Login, Empty Username and  Password', async ({ page }, testInfo) => {
+test('Unsuccessful Login, Empty Username and Password', async ({ page }, testInfo) => {
   const loginPage = new LoginPage(page);
   const log = async (message) => {
     console.log(`✔ ${message}`);
